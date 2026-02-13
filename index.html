@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour toi 🌹</title>
+    <style>
+        body {
+            background-color: #ffe6e6;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            /* Arrière-plan avec petits coeurs soft */
+            background-image: url('https://www.transparenttextures.com/patterns/hearts.png');
+        }
+        .emoji { font-size: 60px; margin-bottom: 10px; }
+        h1 { color: #d63384; font-size: 1.5rem; margin-bottom: 20px; z-index: 2; }
+       
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            z-index: 2;
+        }
+       
+        #yesBtn {
+            background-color: #4CAF50; color: white; border: none;
+            padding: 15px 30px; font-size: 18px; border-radius: 20px;
+            cursor: pointer; transition: 0.2s;
+        }
+        #noBtn {
+            background-color: #f44336; color: white; border: none;
+            padding: 10px 20px; font-size: 16px; border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content" class="buttons">
+        <div class="emoji" id="icon">🥺</div>
+        <h1 id="question">Tu veux être ma Valentine ?</h1>
+        <button id="yesBtn" onclick="celebrate()">Oui</button>
+        <button id="noBtn" onclick="handleNo()">Non</button>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        const phrases = [
+            "Non",
+            "Tu es sûre ?",
+            "Vraiment ?",
+            "S'il te plaît...",
+            "Réfléchis bien !",
+            "Vasy dit oui stp",
+            "Allez!"
+        ];
+
+        function handleNo() {
+            clickCount++;
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const icon = document.getElementById('icon');
+
+            // 1. Changer le texte du bouton Non
+            noBtn.innerText = phrases[Math.min(clickCount, phrases.length - 1)];
+
+            // 2. Faire grossir le bouton Oui (il devient énorme vite)
+            const currentSize = 18 + (clickCount * 20);
+            yesBtn.style.fontSize = currentSize + 'px';
+            yesBtn.style.padding = (15 + clickCount * 10) + 'px ' + (30 + clickCount * 20) + 'px';
+           
+            // 3. Changement d'emoji progressif
+            if (clickCount === 2) icon.innerText = "😢";
+            if (clickCount >= 4) icon.innerText = "😭";
+        }
+
+        function celebrate() {
+            document.getElementById('main-content').innerHTML = `
+                <div class="emoji">❤️</div>
+                <h1>Tu vois quand tu veux haha!!</h1>
+            `;
+        }
+    </script>
+</body>
+</html>
